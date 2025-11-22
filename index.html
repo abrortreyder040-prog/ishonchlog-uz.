@@ -1,0 +1,1468 @@
+Quyidagisini to‘liq `index.html` fayl qilib saqlab, brauzerda ochsangiz bo‘ladi. Faqat copy–paste qiling:
+
+```html
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ishonch Log – MDH bo‘yicha logistika xizmati</title>
+
+    <style>
+        :root {
+            --primary: #123456;
+            --primary-dark: #0a2236;
+            --accent: #f0a500;
+            --accent-soft: #fff4d6;
+            --bg: #f4f6fb;
+            --card: #ffffff;
+            --text: #222222;
+            --muted: #6c7280;
+            --border: #dde1ee;
+            --radius: 12px;
+            --shadow-soft: 0 8px 24px rgba(15,23,42,0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        img { max-width: 100%; display: block; }
+
+        .container {
+            width: min(1180px, 100% - 2rem);
+            margin: 0 auto;
+        }
+
+        /* Bilingval matnlar */
+        .uz {
+            font-size: 0.95rem;
+            margin-bottom: 0.15rem;
+        }
+        .ru {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+        .label-ru {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(10,34,54,0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(15,23,42,0.35);
+            color: #fff;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            font-size: 1.15rem;
+        }
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            border: 2px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.3rem;
+            font-size: 0.9rem;
+        }
+        .nav-links a {
+            position: relative;
+            padding-bottom: 0.15rem;
+        }
+        .nav-sub {
+            display: block;
+            font-size: 0.65rem;
+            opacity: 0.7;
+        }
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.2s ease;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            background: #ffffff;
+            color: var(--primary-dark);
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 10px rgba(15,23,42,0.25);
+        }
+        .nav-lang {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+        .nav-toggle span {
+            width: 20px;
+            height: 2px;
+            background: #fff;
+        }
+
+        /* HERO */
+        .hero {
+            /* Truck rasmi bilan fon */
+            background:
+                linear-gradient(120deg, rgba(6,21,36,0.96), rgba(9,25,42,0.9)),
+                url("https://images.pexels.com/photos/6169661/pexels-photo-6169661.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&fit=crop")
+                center/cover no-repeat;
+            color: #fff;
+            padding: 3.2rem 0 3rem;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 2.4rem;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.9);
+            border: 1px solid rgba(148,163,184,0.6);
+            font-size: 0.78rem;
+            margin-bottom: 0.8rem;
+        }
+        .hero-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: #2ecc71;
+        }
+        .hero h1 {
+            font-size: clamp(2.1rem, 3vw, 2.7rem);
+            line-height: 1.15;
+            margin-bottom: 0.7rem;
+        }
+        .hero-text .uz { font-size: 0.98rem; }
+        .hero-text .ru { font-size: 0.9rem; }
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.5rem;
+            font-size: 0.88rem;
+            margin: 1.2rem 0 1.6rem;
+        }
+        .hero-tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1.4rem;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #2b2320;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(0.98);
+        }
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 0.9rem;
+        }
+        .hero-meta {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        .hero-meta .ru { font-size: 0.78rem; }
+
+        .hero-card {
+            background: rgba(9,17,28,0.94);
+            border-radius: 16px;
+            padding: 1.4rem 1.5rem;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+            border: 1px solid rgba(148,163,184,0.5);
+        }
+        .hero-card-title {
+            font-size: 0.98rem;
+            margin-bottom: 0.6rem;
+        }
+        .hero-card-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.7rem;
+            font-size: 0.82rem;
+            margin-bottom: 0.7rem;
+        }
+        .hero-card-desc {
+            font-size: 0.83rem;
+            color: #e5e7eb;
+            margin-bottom: 0.7rem;
+        }
+        .form-mini input {
+            width: 100%;
+            padding: 0.45rem 0.7rem;
+            border-radius: 8px;
+            border: 1px solid #4b5563;
+            background: #020617;
+            color: #e5e7eb;
+            font-size: 0.85rem;
+            margin-bottom: 0.55rem;
+        }
+        .form-mini input::placeholder {
+            color: #6b7280;
+        }
+        .form-mini input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .form-mini .row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 0.55rem;
+        }
+        .hero-tag-bottom {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.78rem;
+            color: #e5e7eb;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 3.2rem 0;
+        }
+        h2.section-title {
+            font-size: 1.55rem;
+            text-align: center;
+            margin-bottom: 0.3rem;
+        }
+        .section-subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 1.9rem;
+        }
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-soft);
+            padding: 1.6rem 1.7rem;
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.7rem;
+        }
+        .pill {
+            font-size: 0.78rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #3730a3;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap: 1.4rem;
+        }
+        .service-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            color: #8b5b00;
+            margin-bottom: 0.5rem;
+        }
+        .service-title {
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-top: 0.3rem;
+        }
+        .service-tag {
+            font-size: 0.75rem;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            background: #edf2ff;
+            color: #3730a3;
+        }
+
+        /* ROUTES + KONTEYNER RASMI */
+        .routes-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1.05fr;
+            gap: 1.7rem;
+            align-items: flex-start;
+        }
+        .routes-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 0.55rem;
+        }
+        .route-item {
+            background: #ffffff;
+            border-radius: 999px;
+            padding: 0.38rem 0.7rem;
+            font-size: 0.86rem;
+            box-shadow: 0 3px 8px rgba(15,23,42,0.04);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .image-box {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 0.8rem;
+        }
+        .image-box img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+        .map-note {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 0.4rem;
+        }
+
+        /* FORMS */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 1.4rem;
+        }
+        form label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.1rem;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 0.55rem 0.7rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            font-family: inherit;
+            background: #fff;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(18,52,86,0.18);
+        }
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 0.8rem;
+        }
+        .hint {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 0.45rem;
+        }
+
+        /* TRACKING */
+        .tracking-box {
+            max-width: 520px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .tracking-input-row {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 0.9rem;
+        }
+        .tracking-input-row input {
+            flex: 1;
+        }
+        .tracking-result {
+            margin-top: 0.7rem;
+            font-size: 0.83rem;
+            color: var(--muted);
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap: 1.1rem;
+        }
+        .testimonial {
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 1.1rem 1.2rem;
+            box-shadow: var(--shadow-soft);
+            font-size: 0.9rem;
+        }
+        .testimonial-name {
+            font-weight: 600;
+            margin-top: 0.5rem;
+            font-size: 0.86rem;
+        }
+        .testimonial-role {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* FAQ */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 1.5rem;
+        }
+        .faq-item {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            box-shadow: 0 3px 8px rgba(15,23,42,0.04);
+            margin-bottom: 0.6rem;
+        }
+        .faq-q {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .faq-a {
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        /* CONTACTS */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1.1fr;
+            gap: 1.6rem;
+        }
+        .contact-line {
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+        }
+        .contact-label {
+            font-weight: 600;
+        }
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.6rem;
+        }
+        .social-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: #edf2ff;
+            color: #1e293b;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(226,232,240,0.9);
+            padding: 1.3rem 0;
+            font-size: 0.8rem;
+        }
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        /* RESPONSIVE – notebook / planshet / mobil */
+        @media (max-width: 1200px) {
+            .hero-grid {
+                grid-template-columns: minmax(0,1.1fr) minmax(0,0.9fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero {
+                padding: 2.6rem 0 2.4rem;
+            }
+            .hero-grid {
+                grid-template-columns: minmax(0,1fr);
+            }
+            .hero-card {
+                margin-top: 1.4rem;
+            }
+            .about-grid,
+            .routes-grid,
+            .form-grid,
+            .faq-grid,
+            .contacts-grid {
+                grid-template-columns: minmax(0,1fr);
+            }
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: repeat(2, minmax(0,1fr));
+            }
+        }
+
+        @media (max-width: 780px) {
+            .nav-links {
+                position: fixed;
+                inset: 56px 0 auto 0;
+                background: var(--primary-dark);
+                flex-direction: column;
+                padding: 0.7rem 1rem 1.1rem;
+                transform: translateY(-120%);
+                opacity: 0;
+                pointer-events: none;
+                transition: 0.2s ease;
+            }
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .nav-toggle {
+                display: flex;
+            }
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: minmax(0,1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-cta {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .tracking-input-row {
+                flex-direction: column;
+            }
+            .hero {
+                padding: 2.2rem 0 2.1rem;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            section {
+                padding: 2.4rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav">
+        <div class="logo">
+            <div class="logo-icon">LG</div>
+            <span>Ishonch Log</span>
+        </div>
+
+        <div class="nav-toggle" id="navToggle">
+            <span></span><span></span><span></span>
+        </div>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#hero">
+                Bosh sahifa
+                <span class="nav-sub">Главная</span>
+            </a>
+            <a href="#about">
+                Biz haqimizda
+                <span class="nav-sub">О компании</span>
+            </a>
+            <a href="#services">
+                Xizmatlar
+                <span class="nav-sub">Услуги</span>
+            </a>
+            <a href="#routes">
+                Yo‘nalishlar
+                <span class="nav-sub">Направления</span>
+            </a>
+            <a href="#quote">
+                Narx so‘rash
+                <span class="nav-sub">Запрос ставки</span>
+            </a>
+            <a href="#contacts" class="nav-cta">+998 95 264 56 64</a>
+            <span class="nav-lang">UZ / RU</span>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO (truck fonli) -->
+    <section class="hero" id="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge">
+                    <span class="hero-dot"></span>
+                    <span>MDH, Turkiya va Xitoy yo‘nalishlarida avtomobil logistika</span>
+                </div>
+
+                <h1>Ishonchli logistika<br>MDH bo‘ylab tez va xavfsiz yetkazib berish</h1>
+
+                <div class="hero-text">
+                    <p class="uz">
+                        Avtomobil tashish (FTL, LTL) – qurilish materiallari, oziq-ovqat, taxta va boshqa yuklar uchun to‘liq xizmat.
+                    </p>
+                    <p class="ru">
+                        Автоперевозки (FTL, LTL) – полный комплекс услуг по доставке стройматериалов,
+                        продуктов питания, пиломатериалов и других грузов.
+                    </p>
+                </div>
+
+                <div class="hero-tags">
+                    <span class="hero-tag-pill">✔ MDH, Turkiya, Xitoy yo‘nalishlari</span>
+                    <span class="hero-tag-pill">✔ Tracking raqami orqali kuzatuv</span>
+                    <span class="hero-tag-pill">✔ Sug‘urtalangan yuklar</span>
+                </div>
+
+                <div class="hero-cta">
+                    <a href="#quote" class="btn btn-primary">Narx so‘rash</a>
+                    <a href="#booking" class="btn btn-outline">Onlayn zakaz berish</a>
+                </div>
+
+                <div class="hero-meta">
+                    <p class="uz">
+                        Yetkazib berish muddati: 1–10 kun (yo‘nalish va bojxona jarayonlariga qarab). 24/7 aloqa va maslahat.
+                    </p>
+                    <p class="ru">
+                        Сроки доставки: 1–10 дней (в зависимости от направления и таможенных процедур).
+                        Поддержка и консультация 24/7.
+                    </p>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-card-title uz">Tez narx so‘rov (qisqa forma)</div>
+                <div class="hero-card-title ru">Быстрый запрос ставки (краткая форма)</div>
+
+                <div class="hero-card-row">
+                    <div>
+                        <span class="uz">Yo‘nalish</span>
+                        <span class="ru">Направление</span>
+                        <span style="font-size:0.86rem;">O‘zbekiston ↔ Rossiya va MDH</span>
+                    </div>
+                    <div>
+                        <span class="uz">Tashish turi</span>
+                        <span class="ru">Тип перевозки</span>
+                        <span style="font-size:0.86rem;">FTL / LTL</span>
+                    </div>
+                </div>
+
+                <p class="hero-card-desc">
+                    Qisqa ma’lumotni yuboring, menejerimiz siz bilan bog‘lanib, aniq tarifni taklif qiladi.
+                </p>
+
+                <form id="miniQuoteForm" class="form-mini">
+                    <div class="row-2">
+                        <input type="text" name="cargo" placeholder="Yuk turi (masalan: sement)" required>
+                        <input type="number" step="0.01" name="weight" placeholder="Vazn (tonna)" required>
+                    </div>
+                    <div class="row-2">
+                        <input type="text" name="from" placeholder="Qayerdan (shahar/mamlakat)" required>
+                        <input type="text" name="to" placeholder="Qayerga (shahar/mamlakat)" required>
+                    </div>
+                    <input type="tel" name="phone" placeholder="Telefon raqamingiz" required>
+                    <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.2rem;">
+                        So‘rovni yuborish
+                    </button>
+                </form>
+
+                <div class="hero-tag-bottom">
+                    <span>🕒</span>
+                    <span>O‘rtacha javob vaqti: 15–30 daqiqa</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container about-grid">
+            <div>
+                <h2 class="section-title">Biz haqimizda</h2>
+                <p class="section-subtitle">Yangi, lekin maqsadli logistika kompaniyasi – Ishonch Log</p>
+
+                <div class="card">
+                    <p class="uz">
+                        <strong>Ishonch Log</strong> – MDH mamlakatlari, shuningdek Turkiya va Xitoy yo‘nalishlarida
+                        avtomobil orqali yuk tashish xizmatlarini ko‘rsatuvchi yangi logistika kompaniyasi.
+                    </p>
+                    <p class="ru">
+                        <strong>Ishonch Log</strong> – молодая логистическая компания, организующая автоперевозки
+                        по странам СНГ, а также в направлениях Турция и Китай.
+                    </p>
+
+                    <p class="uz">
+                        Asosiy yo‘nalishlarimiz: O‘zbekiston, Rossiya, Qozog‘iston, Qirg‘iziston, Turkmaniston,
+                        Ozarbayjon, Turkiya va Xitoy o‘rtasidagi yuk tashish.
+                    </p>
+                    <p class="ru">
+                        Основные направления: перевозки между Узбекистаном, Россией, Казахстаном, Кыргызстаном,
+                        Туркменистаном, Азербайджаном, Турцией и Китаем.
+                    </p>
+
+                    <p class="uz">
+                        Biz qurilish materiallari, oziq-ovqat mahsulotlari, taxta va boshqa turdagi yuklarni
+                        <strong>FTL (to‘liq yuk mashinasi)</strong> va <strong>LTL (yig‘ma yuk)</strong> shaklida tashib beramiz.
+                    </p>
+                    <p class="ru">
+                        Мы перевозим стройматериалы, продукты питания, пиломатериалы и другие грузы
+                        в форматах <strong>FTL (полная машина)</strong> и <strong>LTL (сборный груз)</strong>.
+                    </p>
+
+                    <p class="uz">
+                        Har bir mijoz uchun individual yondashuv, shaffof narxlar va tracking raqami orqali
+                        onlayn kuzatuv – bizning asosiy ustunliklarimizdir.
+                    </p>
+                    <p class="ru">
+                        Индивидуальный подход к каждому клиенту, прозрачные тарифы и онлайн‑отслеживание по
+                        tracking‑номеру – наши ключевые преимущества.
+                    </p>
+
+                    <div class="pill-row">
+                        <span class="pill">Yangi, zamonaviy yondashuv</span>
+                        <span class="pill">FTL / LTL tashish</span>
+                        <span class="pill">Sug‘urtalangan yuklar</span>
+                        <span class="pill">24/7 aloqa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bu blokka xohlagan rasmingizni almashtirishingiz mumkin -->
+            <div class="card">
+                <div class="image-box" style="margin-bottom:0.9rem;">
+                    <img src="https://images.pexels.com/photos/2199293/pexels-photo-2199293.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&fit=crop"
+                         alt="Yo‘lda harakatlanayotgan yuk mashinalari floti">
+                </div>
+                <p class="uz" style="font-size:0.9rem;">
+                    Avtoparkimiz zamonaviy va xalqaro yo‘llarda uzoq masofalarga mos yuk mashinalaridan iborat.
+                </p>
+                <p class="ru" style="font-size:0.88rem;">
+                    Наш автопарк состоит из современных грузовиков, рассчитанных на дальние международные перевозки.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Xizmatlarimiz</h2>
+            <p class="section-subtitle">
+                Avtomobil transportida FTL va LTL tashish, qurilish, oziq-ovqat va taxta yuklari
+            </p>
+
+            <div class="services-grid">
+                <div class="card">
+                    <div class="service-icon">FTL</div>
+                    <div class="service-title">FTL – To‘liq yuk mashinasi</div>
+                    <p class="uz">
+                        Bitta mijozga bitta to‘liq yuk mashinasi ajratiladi. Katta hajmli, bir turdagi yuklar uchun eng yaxshi yechim.
+                    </p>
+                    <p class="ru">
+                        Полная загрузка машины под одного клиента. Оптимально для крупных и однородных партий груза.
+                    </p>
+                    <div class="service-tags">
+                        <span class="service-tag">Katta partiyalar</span>
+                        <span class="service-tag">Tez yetkazib berish</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="service-icon">LTL</div>
+                    <div class="service-title">LTL – Yig‘ma yuk</div>
+                    <p class="uz">
+                        Bir mashinada bir nechta mijoz yuklari. Kichik va o‘rta hajmdagi yuklar uchun iqtisodiy variant.
+                    </p>
+                    <p class="ru">
+                        Сборные грузы нескольких клиентов в одной машине. Экономичное решение для небольших партий.
+                    </p>
+                    <div class="service-tags">
+                        <span class="service-tag">Byudjet tariflar</span>
+                        <span class="service-tag">Moslashuvchan yuklash</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="service-icon">🏗</div>
+                    <div class="service-title">Qurilish materiallari</div>
+                    <p class="uz">
+                        Sement, armatura, g‘isht, gipsokarton va boshqa qurilish materiallarini xavfsiz va ishonchli yetkazib berish.
+                    </p>
+                    <p class="ru">
+                        Надёжная доставка цемента, арматуры, кирпича, гипсокартона и других стройматериалов.
+                    </p>
+                    <div class="service-tags">
+                        <span class="service-tag">Maxsus mahkamlash</span>
+                        <span class="service-tag">Yuk xavfsizligi</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="service-icon">🥫</div>
+                    <div class="service-title">Oziq-ovqat yuklari</div>
+                    <p class="uz">
+                        Quruq va qadoqlangan oziq-ovqat mahsulotlarini sanitariya talablariga rioya qilgan holda tashish.
+                    </p>
+                    <p class="ru">
+                        Перевозка сухих и фасованных продуктов питания с соблюдением санитарных требований.
+                    </p>
+                    <div class="service-tags">
+                        <span class="service-tag">Toza kuzov</span>
+                        <span class="service-tag">Nazorat ostida</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="service-icon">🪵</div>
+                    <div class="service-title">Taxta va yog‘och materiallar</div>
+                    <p class="uz">
+                        Taxta, fanera, yog‘och materiallar va uzun o‘lchamli yuklarni to‘g‘ri mahkamlash bilan tashish.
+                    </p>
+                    <p class="ru">
+                        Перевозка досок, фанеры, пиломатериалов и длинномерных грузов с профессиональной фиксацией.
+                    </p>
+                    <div class="service-tags">
+                        <span class="service-tag">Uzoq masofalar</span>
+                        <span class="service-tag">To‘g‘ri mahkamlash</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="service-icon">🧾</div>
+                    <div class="service-title">Hujjatlar va sug‘urta</div>
+                    <p class="uz">
+                        Hujjatlar to‘plami va yuk sug‘urtasi bo‘yicha maslahat beramiz, zarur jarayonlarda ko‘maklashamiz.
+                    </p>
+                    <p class="ru">
+                        Консультируем по документам и страхованию груза, сопровождаем на ключевых этапах.
+                    </p>
+                    <div class="service-tags">
+                        <span class="service-tag">Sug‘urta mavjud</span>
+                        <span class="service-tag">Maslahat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROUTES + KONTEYNER RASMI -->
+    <section id="routes">
+        <div class="container routes-grid">
+            <div>
+                <h2 class="section-title">Yo‘nalishlar</h2>
+                <p class="section-subtitle">
+                    Rossiya, O‘zbekiston, Qozog‘iston, Qirg‘iziston, Turkmaniston, Ozarbayjon, Turkiya va Xitoy
+                </p>
+
+                <div class="routes-list">
+                    <span class="route-item">🇺🇿 O‘zbekiston</span>
+                    <span class="route-item">🇷🇺 Rossiya</span>
+                    <span class="route-item">🇰🇿 Qozog‘iston</span>
+                    <span class="route-item">🇰🇬 Qirg‘iziston</span>
+                    <span class="route-item">🇹🇲 Turkmaniston</span>
+                    <span class="route-item">🇦🇿 Ozarbayjon</span>
+                    <span class="route-item">🇹🇷 Turkiya</span>
+                    <span class="route-item">🇨🇳 Xitoy</span>
+                </div>
+
+                <p class="uz" style="font-size:0.9rem;margin-top:0.9rem;">
+                    Asosiy oqimlar: Rossiya ↔ O‘zbekiston, Qozog‘iston ↔ O‘zbekiston va qo‘shni davlatlar.
+                    Murakkab tranzit yo‘nalishlar uchun ham yechim taklif qilamiz.
+                </p>
+                <p class="ru" style="font-size:0.88rem;">
+                    Основные потоки: Россия ↔ Узбекистан, Казахстан ↔ Узбекистан и соседние страны.
+                    Также подбираем решения по сложным транзитным маршрутам.
+                </p>
+            </div>
+
+            <div class="card">
+                <!-- Konteynerlar rasmi -->
+                <div class="image-box">
+                    <img src="https://images.pexels.com/photos/906494/pexels-photo-906494.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&fit=crop"
+                         alt="Port va terminaldagi konteynerlar to‘plami">
+                </div>
+
+                <p class="uz"><strong>Ofis manzili</strong></p>
+                <p class="ru">Адрес офиса</p>
+                <p class="uz" style="font-size:0.9rem;">Andijon shahar, Soy ko‘cha, 10</p>
+                <p class="ru" style="font-size:0.88rem;">г. Андижан, ул. Сой, 10</p>
+
+                <p class="map-note">
+                    Xarita uchun Google Maps havola:<br>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Andijon,+Soy+ko%27cha+10"
+                       target="_blank" style="color:var(--primary);font-weight:600;">
+                        Xaritada ko‘rish / Открыть в Google Maps
+                    </a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE & BOOKING -->
+    <section id="quote">
+        <div class="container">
+            <h2 class="section-title">Onlayn so‘rov va zakaz</h2>
+            <p class="section-subtitle">
+                Yuk haqidagi ma’lumotlarni yuboring – tez orada siz bilan bog‘lanamiz / Отправьте данные по грузу – мы быстро свяжемся с вами
+            </p>
+
+            <div class="form-grid">
+                <!-- Quote -->
+                <div class="card">
+                    <p class="uz" style="font-weight:600;margin-bottom:0.4rem;">Narx so‘rash</p>
+                    <p class="ru" style="margin-bottom:0.8rem;">Запрос ставки</p>
+
+                    <form id="quoteForm">
+                        <label for="yukTuri">
+                            Yuk turi
+                            <span class="label-ru">Тип груза</span>
+                        </label>
+                        <input id="yukTuri" name="yukTuri" type="text"
+                               placeholder="Masalan: sement, oziq-ovqat, taxta" required>
+
+                        <div class="form-row-2">
+                            <div>
+                                <label for="vazn">
+                                    Vazn (tonna)
+                                    <span class="label-ru">Вес (тонны)</span>
+                                </label>
+                                <input id="vazn" name="vazn" type="number" step="0.01"
+                                       placeholder="Masalan: 20" required>
+                            </div>
+                            <div>
+                                <label for="hajm">
+                                    Hajm (m³)
+                                    <span class="label-ru">Объём (м³)</span>
+                                </label>
+                                <input id="hajm" name="hajm" type="number" step="0.01"
+                                       placeholder="Agar ma’lum bo‘lsa">
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div>
+                                <label for="from">
+                                    Jo‘natish manzili
+                                    <span class="label-ru">Адрес отправки</span>
+                                </label>
+                                <input id="from" name="from" type="text"
+                                       placeholder="Shahar / mamlakat" required>
+                            </div>
+                            <div>
+                                <label for="to">
+                                    Yetkazish manzili
+                                    <span class="label-ru">Адрес доставки</span>
+                                </label>
+                                <input id="to" name="to" type="text"
+                                       placeholder="Shahar / mamlakat" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div>
+                                <label for="ism">
+                                    Ism
+                                    <span class="label-ru">Имя</span>
+                                </label>
+                                <input id="ism" name="ism" type="text" required>
+                            </div>
+                            <div>
+                                <label for="tel">
+                                    Telefon
+                                    <span class="label-ru">Телефон</span>
+                                </label>
+                                <input id="tel" name="tel" type="tel" placeholder="+998..." required>
+                            </div>
+                        </div>
+
+                        <label for="email">
+                            Email
+                            <span class="label-ru">Электронная почта</span>
+                        </label>
+                        <input id="email" name="email" type="email" placeholder="example@mail.com">
+
+                        <label for="izoh">
+                            Qo‘shimcha izoh
+                            <span class="label-ru">Дополнительная информация</span>
+                        </label>
+                        <textarea id="izoh" name="izoh"
+                                  placeholder="Yuk haqida qo‘shimcha ma’lumot, sanalar va hokazo"></textarea>
+
+                        <button type="submit" class="btn btn-primary" style="margin-top:0.4rem;width:100%;">
+                            So‘rovni yuborish / Отправить запрос
+                        </button>
+                        <p class="hint">
+                            So‘rovingiz qabul qilinadi va menejer qisqa vaqt ichida siz bilan bog‘lanadi. /
+                            Менеджер свяжется с вами в ближайшее время.
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Booking -->
+                <div class="card" id="booking">
+                    <p class="uz" style="font-weight:600;margin-bottom:0.4rem;">Onlayn zakaz berish</p>
+                    <p class="ru" style="margin-bottom:0.8rem;">Онлайн‑заказ перевозки</p>
+
+                    <form id="bookingForm">
+                        <label for="bookingYuk">
+                            Yuk turi
+                            <span class="label-ru">Тип груза</span>
+                        </label>
+                        <input id="bookingYuk" name="bookingYuk" type="text"
+                               placeholder="Masalan: qurilish materiallari" required>
+
+                        <div class="form-row-2">
+                            <div>
+                                <label for="bookingVazn">
+                                    Vazn (tonna)
+                                    <span class="label-ru">Вес (тонны)</span>
+                                </label>
+                                <input id="bookingVazn" name="bookingVazn" type="number" step="0.01" required>
+                            </div>
+                            <div>
+                                <label for="bookingData">
+                                    Jo‘natish sanasi
+                                    <span class="label-ru">Дата отправки</span>
+                                </label>
+                                <input id="bookingData" name="bookingData" type="date">
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div>
+                                <label for="bookingFrom">
+                                    Jo‘natish manzili
+                                    <span class="label-ru">Адрес отправки</span>
+                                </label>
+                                <input id="bookingFrom" name="bookingFrom" type="text" required>
+                            </div>
+                            <div>
+                                <label for="bookingTo">
+                                    Yetkazish manzili
+                                    <span class="label-ru">Адрес доставки</span>
+                                </label>
+                                <input id="bookingTo" name="bookingTo" type="text" required>
+                            </div>
+                        </div>
+
+                        <label for="bookingIsm">
+                            Mijoz ismi
+                            <span class="label-ru">Контактное лицо</span>
+                        </label>
+                        <input id="bookingIsm" name="bookingIsm" type="text" required>
+
+                        <div class="form-row-2">
+                            <div>
+                                <label for="bookingTel">
+                                    Telefon
+                                    <span class="label-ru">Телефон</span>
+                                </label>
+                                <input id="bookingTel" name="bookingTel" type="tel" required>
+                            </div>
+                            <div>
+                                <label for="bookingTuri">
+                                    To‘lov turi
+                                    <span class="label-ru">Способ оплаты</span>
+                                </label>
+                                <select id="bookingTuri" name="bookingTuri">
+                                    <option>Hisob-faktura</option>
+                                    <option>Click / Payme</option>
+                                    <option>Onlayn karta bilan to‘lov</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <label for="bookingIzoh">
+                            Izoh
+                            <span class="label-ru">Комментарий</span>
+                        </label>
+                        <textarea id="bookingIzoh" name="bookingIzoh"
+                                  placeholder="Maxsus talablar, ortish/bo‘shatish sharoitlari va hokazo"></textarea>
+
+                        <button type="submit" class="btn btn-outline" style="margin-top:0.4rem;width:100%;color:var(--primary-dark);">
+                            Zakazni yuborish / Отправить заказ
+                        </button>
+                        <p class="hint">
+                            Zakazingiz menejer tomonidan tasdiqlanadi va tafsilotlar bo‘yicha siz bilan alohida bog‘laniladi. /
+                            Менеджер подтвердит заказ и согласует детали.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRACKING -->
+    <section id="tracking">
+        <div class="container tracking-box card">
+            <h2 class="section-title">Yuk tracking</h2>
+            <p class="section-subtitle">
+                Tracking raqami orqali yuk holatini tekshiring / Проверяйте статус груза по tracking‑номеру
+            </p>
+
+            <div class="tracking-input-row">
+                <input type="text" id="trackingNumber" placeholder="Masalan: IL-2025-0001">
+                <button class="btn btn-primary" id="trackingBtn">Tekshirish</button>
+            </div>
+            <div class="tracking-result" id="trackingResult">
+                Hozircha demo rejim: haqiqiy tracking keyinchalik backend bilan ulanadi. /
+                Сейчас демо‑режим: реальный трекинг будет подключён позже через backend.
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Mijozlar fikri</h2>
+            <p class="section-subtitle">
+                Namuna sifatida bir nechta fikrlar / Примеры отзывов (для замены на реальные)
+            </p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p class="uz">
+                        “Rossiyadan O‘zbekistonga qurilish materiallari jo‘natdik. Yetkazib berish muddati vaqtidan
+                        kechikmadi, hujjatlar bo‘yicha tushuntirishlari aniq bo‘ldi.”
+                    </p>
+                    <p class="ru">
+                        «Отправляли стройматериалы из России в Узбекистан. Сроки доставки соблюдены,
+                        по документам всё объяснили понятно.»
+                    </p>
+                    <div class="testimonial-name">“Stroy Invest” MCHJ</div>
+                    <div class="testimonial-role">Qurilish kompaniyasi / Строительная компания</div>
+                </div>
+
+                <div class="testimonial">
+                    <p class="uz">
+                        “Oziq-ovqat mahsulotlarini LTL tarzida jo‘natamiz. Kichik partiyalar uchun ham tariflar maqbul,
+                        yuklarimiz doim tracking raqami bilan nazoratda.”
+                    </p>
+                    <p class="ru">
+                        «Отправляем продукты питания сборными грузами. Тарифы адекватные даже для небольших партий,
+                        все отправки под трекингом.»
+                    </p>
+                    <div class="testimonial-name">Dilshod A.</div>
+                    <div class="testimonial-role">Importer / Импортёр</div>
+                </div>
+
+                <div class="testimonial">
+                    <p class="uz">
+                        “Taxta va yog‘och materiallar katta va uzun bo‘lishiga qaramay, to‘g‘ri mahkamlab,
+                        zarar yetkazmasdan olib kelishdi.”
+                    </p>
+                    <p class="ru">
+                        «Несмотря на габариты и длину пиломатериалов, всё грамотно закрепили и довезли без повреждений.»
+                    </p>
+                    <div class="testimonial-name">“Mega Wood”</div>
+                    <div class="testimonial-role">Yog‘och savdosi / Торговля пиломатериалами</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container faq-grid">
+            <div>
+                <h2 class="section-title">Ko‘p so‘raladigan savollar (FAQ)</h2>
+                <p class="section-subtitle">
+                    Qisqacha eng muhim savollarga javoblar / Краткие ответы на основные вопросы
+                </p>
+
+                <div class="faq-item">
+                    <div class="faq-q">Yukim necha kunda yetib boradi?</div>
+                    <div class="faq-a">
+                        <p class="uz">
+                            O‘rtacha yetkazib berish muddati 1–10 kun bo‘lib, bu yo‘nalish, masofa va bojxona
+                            jarayonlariga bog‘liq. Aniq muddatni menejer so‘rovingiz asosida aytadi.
+                        </p>
+                        <p class="ru">
+                            В среднем доставка занимает от 1 до 10 дней в зависимости от направления,
+                            расстояния и таможенных процедур. Точные сроки менеджер назовёт по вашему запросу.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-q">Qanday hujjatlar kerak bo‘ladi?</div>
+                    <div class="faq-a">
+                        <p class="uz">
+                            Bu yuk turiga bog‘liq: tijorat yuklari uchun kontrakt, invoys, yuk xati (CMR) va boshqa
+                            hujjatlar talab qilinishi mumkin. Har bir holat bo‘yicha alohida ro‘yxatni menejer tushuntiradi.
+                        </p>
+                        <p class="ru">
+                            Набор документов зависит от типа груза: для коммерческих отправок могут потребоваться
+                            контракт, инвойс, CMR‑накладная и др. Полный список по вашему грузу даст менеджер.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-q">Sug‘urta bormi?</div>
+                    <div class="faq-a">
+                        <p class="uz">
+                            Ha, yuklarni sug‘urta qilish imkoniyati mavjud. Shartlar va narx yuk qiymati va
+                            yo‘nalishga qarab individual hisoblanadi.
+                        </p>
+                        <p class="ru">
+                            Да, есть возможность страхования груза. Условия и стоимость рассчитываются индивидуально
+                            в зависимости от стоимости груза и направления.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-q">To‘lovni qanday amalga oshiraman?</div>
+                    <div class="faq-a">
+                        <p class="uz">
+                            Hisob-faktura orqali bank o‘tkazmasi, Click/Payme va onlayn karta orqali to‘lov
+                            variantlari mavjud. Qaysi usul sizga qulay bo‘lsa, shuni tanlashingiz mumkin.
+                        </p>
+                        <p class="ru">
+                            Возможны оплата по счёту (безнал), через Click/Payme или банковской картой онлайн.
+                            Менеджер подскажет оптимальный вариант под вашу поставку.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <p class="uz" style="font-weight:600;margin-bottom:0.4rem;">Saytning texnik tomoni</p>
+                <p class="ru" style="margin-bottom:0.7rem;">Техническая часть сайта</p>
+
+                <p class="uz" style="font-size:0.9rem;">
+                    • Domen: hozircha misol sifatida <strong>ishonchlog.uz</strong> (keyin o‘zingiz tanlab ro‘yxatdan o‘tkazasiz).<br>
+                    • Hosting: oddiy Linux hosting yoki VPS server tanlash mumkin.<br>
+                    • Admin panel: keyinchalik zakazlar, tracking va to‘lovlarni boshqarish uchun
+                      alohida backend (PHP, Node.js yoki Python) va ma’lumotlar bazasi (MySQL/PostgreSQL) talab qilinadi.
+                </p>
+                <p class="ru" style="font-size:0.88rem;margin-top:0.5rem;">
+                    • Домен: пока пример — <strong>ishonchlog.uz</strong> (в дальнейшем зарегистрируете свой).<br>
+                    • Хостинг: можно использовать обычный Linux‑хостинг или VPS‑сервер.<br>
+                    • Админ‑панель: для управления заказами, трекингом и оплатами в будущем потребуется
+                      backend (PHP, Node.js или Python) и база данных (MySQL/PostgreSQL).
+                </p>
+
+                <p class="uz" style="font-size:0.86rem;color:var(--muted);margin-top:0.7rem;">
+                    Hozirgi sahifa – front-end demo varianti. Keyinchalik dasturchi backend ulashi orqali
+                    barcha shakllarni va tracking tizimini real ishga tushirishingiz mumkin.
+                </p>
+                <p class="ru" style="font-size:0.84rem;color:var(--muted);">
+                    Текущая версия — фронтенд‑демо. Позже программист подключит backend, и формы/трекинг
+                    начнут работать с реальной базой данных.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section id="contacts">
+        <div class="container contacts-grid">
+            <div class="card">
+                <h2 class="section-title" style="text-align:left;">Kontaktlar</h2>
+                <p class="section-subtitle" style="text-align:left;margin-bottom:1rem;">
+                    Biz bilan bog‘lanish uchun qulay kanallar / Удобные способы связи
+                </p>
+
+                <p class="contact-line">
+                    <span class="contact-label">Telefon:</span>
+                    <a href="tel:+998952645664" style="color:var(--primary);font-weight:600;margin-left:0.25rem;">
+                        +998 95 264 56 64
+                    </a>
+                </p>
+                <p class="contact-line">
+                    <span class="contact-label">Email:</span>
+                    <a href="mailto:ishinchloguz@gmail.com" style="color:var(--primary);font-weight:600;margin-left:0.25rem;">
+                        ishinchloguz@gmail.com
+                    </a>
+                </p>
+                <p class="contact-line">
+                    <span class="contact-label">Manzil:</span>
+                    <span style="margin-left:0.25rem;">Andijon shahar, Soy ko‘cha, 10</span>
+                </p>
+                <p class="contact-line" style="font-size:0.86rem;color:var(--muted);">
+                    Адрес: г. Андижан, ул. Сой, 10
+                </p>
+
+                <div class="social-links">
+                    <a class="social-pill" href="https://t.me/Huzayfa12312022" target="_blank">
+                        Telegram
+                    </a>
+                    <span class="social-pill">WhatsApp (shu raqam orqali)</span>
+                    <span class="social-pill">Instagram (keyin qo‘shasiz)</span>
+                    <span class="social-pill">Facebook (keyin qo‘shasiz)</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <p class="uz" style="font-weight:600;margin-bottom:0.4rem;">Ish vaqti</p>
+                <p class="ru" style="margin-bottom:0.6rem;">График работы</p>
+
+                <p class="uz" style="font-size:0.9rem;">
+                    • Dushanba – Shanba: 09:00 – 18:00 (Toshkent vaqti).<br>
+                    • Yakshanba – kelishuvga ko‘ra shoshilinch yuklar uchun.
+                </p>
+                <p class="ru" style="font-size:0.88rem;margin-top:0.4rem;">
+                    • Понедельник – Суббота: 09:00 – 18:00 (по ташкентскому времени).<br>
+                    • Воскресенье – по договорённости для срочных отправок.
+                </p>
+
+                <p class="uz" style="font-size:0.86rem;color:var(--muted);margin-top:0.7rem;">
+                    Tezkor savollar uchun Telegram yoki telefon orqali yozishingiz mumkin.
+                </p>
+                <p class="ru" style="font-size:0.84rem;color:var(--muted);">
+                    По срочным вопросам можно писать в Telegram или звонить напрямую.
+                </p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container footer-row">
+        <div>© 2025 Ishonch Log. Barcha huquqlar himoyalangan.</div>
+        <div>Ishonch Log uchun tayyorlangan demo sayt dizayni.</div>
+    </div>
+</footer>
+
+<script>
+    // Mobil menyu
+    const navToggle = document.getElementById('navToggle');
+    const navLinks  = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+    });
+
+    // Mini quote forma
+    document.getElementById('miniQuoteForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        alert("So‘rovingiz qabul qilindi! Tez orada menejerimiz siz bilan bog‘lanadi.");
+        this.reset();
+    });
+
+    // Asosiy narx so‘rash
+    document.getElementById('quoteForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        alert("Narx so‘rash formasi yuborildi.\nMenejer tez orada siz bilan bog‘lanadi.");
+        this.reset();
+    });
+
+    // Zakaz
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        alert("Zakazingiz qabul qilindi.\nTafsilotlarni aniqlashtirish uchun siz bilan bog‘lanamiz.");
+        this.reset();
+    });
+
+    // Tracking demo
+    document.getElementById('trackingBtn').addEventListener('click', function () {
+        const num    = document.getElementById('trackingNumber').value.trim();
+        const result = document.getElementById('trackingResult');
+
+        if (!num) {
+            result.style.color = "#c0392b";
+            result.textContent = "Iltimos, tracking raqamini kiriting. / Пожалуйста, введите tracking‑номер.";
+            return;
+        }
+
+        result.style.color = "#16a34a";
+        result.textContent =
+            "Tracking raqami: " + num +
+            " – demo ma’lumot. Keyinchalik bu bo‘lim real baza bilan ishlaydi. / " +
+            "Tracking: " + num +
+            " – демо‑ответ. Позже блок будет работать с реальной базой.";
+    });
+</script>
+
+</body>
+</html>
+```
